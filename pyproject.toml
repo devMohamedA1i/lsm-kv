@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "db-lsm-kv"
+version = "0.1.0"
+description = "Minimal LSM-Tree KV engine."
+readme = "README.md"
+keywords = ["python", "storage", "lsm-tree", "key-value", "sstables", "wal", "databases"]
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mohamed Ali" }]
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+db-lsm-kv = "db_lsm_kv.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/db_lsm_kv"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
